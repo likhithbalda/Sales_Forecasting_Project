@@ -1,0 +1,375 @@
+  <!DOCTYPE html>
+  <html lang="en" dir="ltr">
+    <head>
+      <title>Big Mart Sales Prediction</title>
+      <meta charset="utf-8">
+      <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+      integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+      <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/Style.css')}}">
+
+      <style>
+        html, body {
+            height: 100%; /* Make sure html and body stretch to 100% height */
+            margin: 0; /* Remove default margins */
+        }
+
+        body {
+                background-color: cadetblue;
+            
+        }
+          .form-group1 {
+              position: relative;
+              overflow: visible;
+              z-index: 1000;
+            }
+
+          footer a{
+            color: #fff;
+          }
+          footer a:hover{
+            color: #fff;
+          }
+          .centerdiv{
+            height: 15vh;
+            display: flex;
+            #justify-content: center;
+            align-items: center;
+          }
+          .centerdiv a{
+            height: 30px;
+            width: 30px;
+            background-color: #f5f6fa;
+            border-radius: 50px;
+            text-align: center;
+            margin: 5px;
+            line-height: 30px;
+            #box-shadow: 1px 4px 2px 2px #dcdde1;
+            position: relative;
+            overflow: hidden;
+          }
+          .centerdiv a i{
+            transition: all 0.3s linear;
+          }
+          .centerdiv a:hover i{
+            transform: scale(1.5);
+            color: #f5f6fa;
+          }
+          .centerdiv a:before{
+            content: "";
+            width: 120%; height: 120%;
+            position: absolute;
+            top: 90%; left: -50%;
+            background-color: #00a8ff;
+            transform: rotate(60deg);
+          }
+
+          .centerdiv a:hover:before{
+            animation: socialicons 0.8s 1;
+            animation-fill-mode: forwards;
+          }
+          @keyframes socialicons {
+
+            0%{ top: 90%; left: -50%;}
+            50%{ top: -60%; left: -10%;}
+            100%{ top: -10%; left: -10%}
+          }
+
+          .fa-facebook-f{
+            color: #e84393;
+          }
+          .fa-instagram{
+            color: #e84393;
+          }
+          .fa-github{
+            color: #e84118;
+          }
+          .fa-linkedin{
+            color: #0097e6;
+          }
+          .fa-twitter{
+            color: #0097e6;
+          }
+      </style>
+
+    </head>
+    
+
+    <body >
+
+      <h1>
+        <div style ="text-align:center">
+          <font color='Black'>
+            Big Mart Sales Prediction
+          </font>
+        </div>
+      </h1>
+    
+
+
+     <div class="wrapper">
+       <div class="container my-5">
+         <div class="row">
+           <div class="col-md-10 col-sm-6 mx-auto">
+             <form class="" action="/predict" method="post">
+
+          <label for="item_weight" class="ph-area">Enter Item Weight</label>
+                <div class="form-group">
+                  <input type="text" name="item_weight" id="item_weight" class="form-control" required oninput="toggleWeightDisclaimer()">
+                  <small id="weightDisclaimer" class="form-text text-danger">* Please enter the item weight.</small>
+                </div>
+
+          <script>
+            function toggleWeightDisclaimer() {
+              const input = document.getElementById("item_weight");
+              const disclaimer = document.getElementById("weightDisclaimer");
+
+              if (input.value.trim() === "") {
+                disclaimer.style.display = "block";
+              } else {
+                disclaimer.style.display = "none";
+              }
+            }
+
+            // Show disclaimer initially
+            document.addEventListener("DOMContentLoaded", function() {
+              toggleWeightDisclaimer();
+            });
+          </script>
+          <hr>
+          <div class="form-group">
+            <label for="item_fat_content">Select Item Fat Content</label>
+            <select class="form-control" name="item_fat_content1" id="item_fat_content1" required onchange="toggleDisclaimer1()">
+              <option value="" selected disabled>Item Fat Content</option>
+              <option value="0">Low Fat</option>
+              <option value="1">Regular</option>
+              <option value="2">High Fat</option>
+            </select>
+            <small id="fatDisclaimer1" class="form-text text-danger" style="display:block;">* Please select an item fat content.</small>
+          </div>
+          
+          <script>
+            function toggleDisclaimer1() {
+              const selectBox = document.getElementById("item_fat_content1");
+              const disclaimer = document.getElementById("fatDisclaimer1");
+          
+              // Check if value is empty
+                              if (selectBox.value !== "") {
+                  disclaimer.style.display = "none";
+                } else {
+                  disclaimer.style.display = "block";
+                }
+            }
+          
+            // Initialize disclaimer visibility on page load
+            document.addEventListener("DOMContentLoaded", function () {
+              toggleDisclaimer(); // Ensure disclaimer visibility is updated
+            });
+          </script>
+      
+                <hr>
+                <div class="form-group">
+                  <label for="item_visibility" class="ph-area">Enter Item Visibility</label>
+                  <input type="text" name="item_visibility" id="item_visibility" class="form-control" required oninput="toggleItemVisibilityDisclaimer()">
+                  <small id="itemVisibilityDisclaimer" class="form-text text-danger" style="display:block;">* Please enter item visibility.</small>
+                </div>
+                
+                <script>
+                  function toggleItemVisibilityDisclaimer() {
+                    const inputField = document.getElementById("item_visibility");
+                    const disclaimer = document.getElementById("itemVisibilityDisclaimer");
+                
+                    if (inputField.value === "") {
+                      disclaimer.style.display = "block";
+                    } else {
+                      disclaimer.style.display = "none";
+                    }
+                  }
+                
+                  // Show disclaimer initially
+                  document.addEventListener("DOMContentLoaded", function() {
+                    toggleItemVisibilityDisclaimer();
+                  });
+                </script>
+                
+                <hr>
+                
+                <!-- Item Type Select Dropdown -->
+                <div class="form-group">
+                  <label for="item_fat_content">Select Item Type</label>
+                  <select class="form-control" name="item_type" id="item_type" required onchange="toggleItemTypeDisclaimer()">
+                    <option value="" selected disabled>Item Type</option>
+                    <option value="0">Baking Goods</option>
+                    <option value="1">Breads</option>
+                    <option value="2">Breakfast</option>
+                    <option value="3">Canned</option>
+                    <option value="4">Dairy</option>
+                    <option value="5">Frozen Foods</option>
+                    <option value="6">Fruits and Vegetables</option>
+                    <option value="7">Hard Drinks</option>
+                    <option value="8">Health and Hygiene</option>
+                    <option value="9">Household</option>
+                    <option value="10">Meat</option>
+                    <option value="11">Others</option>
+                    <option value="12">Seafood</option>
+                    <option value="13">Snack Foods</option>
+                    <option value="14">Soft Drinks</option>
+                    <option value="15">Starchy Foods</option>
+                  </select>
+                  <small id="itemTypeDisclaimer" class="form-text text-danger" style="display:block;">* Please select an item type.</small>
+                </div>
+                
+                <script>
+                  function toggleItemTypeDisclaimer() {
+                    const selectBox = document.getElementById("item_type");
+                    const disclaimer = document.getElementById("itemTypeDisclaimer");
+                
+                    if (selectBox.value === "") {
+                      disclaimer.style.display = "block";
+                    } else {
+                      disclaimer.style.display = "none";
+                    }
+                  }
+                
+                  // Show disclaimer initially
+                  document.addEventListener("DOMContentLoaded", function() {
+                    toggleItemTypeDisclaimer();
+                  });
+                </script>
+              <hr>
+
+              <div class="form-group">
+                <label for="item_mrp" class="ph-area">Enter Item MRP</label>
+                <input type="text" name="item_mrp" id="item_mrp" class="form-control" required oninput="toggleDisclaimer('item_mrp', 'itemMrpDisclaimer')">
+                <small id="itemMrpDisclaimer" class="form-text text-danger">* Please enter the item MRP.</small>
+              </div>
+              <script>
+                function toggleDisclaimer(inputId, disclaimerId) {
+                  const input = document.getElementById(inputId);
+                  const disclaimer = document.getElementById(disclaimerId);
+              
+                  if (input.value.trim() === "") {
+                    disclaimer.style.display = "block";
+                  } else {
+                    disclaimer.style.display = "none";
+                  }
+                }
+              
+                // Optional: Initialize on page load
+                document.addEventListener("DOMContentLoaded", function () {
+                  toggleDisclaimer('item_mrp', 'itemMrpDisclaimer');
+                });
+              </script>
+               <hr>
+
+              <!-- Outlet Establishment Year -->
+<div class="form-group">
+  <label for="outlet_establishment_year" class="ph-area"> Select Outlet Establishment Year (YYYY)</label>
+  <input type="text" name="outlet_establishment_year" id="outlet_establishment_year" class="form-control" required oninput="toggleDisclaimer('outlet_establishment_year', 'yearDisclaimer')">
+  <small id="yearDisclaimer" class="form-text text-danger">* Please enter the establishment year.</small>
+</div>
+<hr>
+
+<!-- Outlet Size -->
+<div class="form-group">
+  <select class="form-control chosenn" name="outlet_size" id="outlet_size" required onchange="toggleDisclaimer('outlet_size', 'sizeDisclaimer')">
+    <option value="" selected>outlet_size</option>
+    <option value="0">High</option>
+    <option value="1">Medium</option>
+    <option value="2">Small</option>
+  </select>
+  <small id="sizeDisclaimer" class="form-text text-danger">* Please select an outlet size.</small>
+</div>
+<hr>
+
+<!-- Outlet Location Type -->
+<div class="form-group">
+  <select class="form-control chosenn" name="outlet_location_type" id="outlet_location_type" required onchange="toggleDisclaimer('outlet_location_type', 'locationDisclaimer')">
+    <option value="" selected>outlet_location_type</option>
+    <option value="0">Tier 1</option>
+    <option value="1">Tier 2</option>
+    <option value="2">Tier 3</option>
+  </select>
+  <small id="locationDisclaimer" class="form-text text-danger">* Please select a location type.</small>
+</div>
+<hr>
+
+<!-- Outlet Type -->
+<div class="form-group">
+  <select class="form-control chosenn" name="outlet_type" id="outlet_type" required onchange="toggleDisclaimer('outlet_type', 'typeDisclaimer')">
+    <option value="" selected>outlet_type</option>
+    <option value="0">Grocery Store</option>
+    <option value="1">Supermarket Type1</option>
+    <option value="2">Supermarket Type2</option>
+    <option value="3">Supermarket Type3</option>
+  </select>
+  <small id="typeDisclaimer" class="form-text text-danger">* Please select an outlet type.</small>
+</div>
+<hr>
+<script>
+  function toggleDisclaimer(inputId, disclaimerId) {
+    const el = document.getElementById(inputId);
+    const disclaimer = document.getElementById(disclaimerId);
+
+    if (!el || !disclaimer) return;
+
+    const value = el.value.trim();
+    disclaimer.style.display = value === "" ? "block" : "none";
+  }
+
+  // Optional: Hide disclaimers initially
+  document.addEventListener("DOMContentLoaded", function () {
+    toggleDisclaimer('outlet_establishment_year', 'yearDisclaimer');
+    toggleDisclaimer('outlet_size', 'sizeDisclaimer');
+    toggleDisclaimer('outlet_location_type', 'locationDisclaimer');
+    toggleDisclaimer('outlet_type', 'typeDisclaimer');
+  });
+</script>
+
+
+             <div class="form-group">
+               <input type="submit" class="btn btn-primary" value="Submit">
+               <input type="reset" class="btn btn-danger" value="Reset" onclick="resetDisclaimers()">
+             </div>
+           </form>
+           </div>
+         </div>
+       </div>
+     </div>
+
+     <script>
+      function resetDisclaimers() {
+        // Delay execution to let reset complete first
+        setTimeout(() => {
+          // List of [inputId, disclaimerId]
+          const disclaimers = [
+            ['item_weight', 'weightDisclaimer'],
+            ['item_fat_content1', 'fatDisclaimer1'],
+            ['item_visibility', 'itemVisibilityDisclaimer'],
+            ['item_type', 'itemTypeDisclaimer'],
+            ['item_mrp', 'itemMrpDisclaimer'],
+            ['outlet_establishment_year', 'yearDisclaimer'],
+            ['outlet_size', 'sizeDisclaimer'],
+            ['outlet_location_type', 'locationDisclaimer'],
+            ['outlet_type', 'typeDisclaimer']
+          ];
+    
+          // Show all disclaimers
+          disclaimers.forEach(([inputId, disclaimerId]) => {
+            const disclaimer = document.getElementById(disclaimerId);
+            if (disclaimer) {
+              disclaimer.style.display = 'block';
+            }
+          });
+        }, 10); // Ensure reset takes effect first
+      }
+    </script>
+    
+     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+     integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+     integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+     integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+    </body>
+
+  </html>
